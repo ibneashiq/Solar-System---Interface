@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --panel-bg: #070b14;
+  --surface-1: #0f172a;
+  --surface-2: #162033;
+  --border-subtle: #243248;
+
+  /* Live Wire Colors (per user specification) */
+  --wire-solar: #f59e0b;
+  --wire-ke: #22d3ee;
+  --wire-battery: #10b981;
+  --wire-output: #e2e8f0;
+  --wire-output-glow: #a78bfa;
+  --wire-dead: #334155;
+}
+
+@layer base {
+  body {
+    background-color: var(--panel-bg);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 211, 238, 0.08), transparent),
+      linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 36px 36px, 36px 36px;
+    min-height: 100dvh;
+  }
+}
+
+/* Flowing electrical current dash animations */
+@keyframes flow-forward {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes flow-reverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 36;
+  }
+}
+
+@keyframes pulse-halo {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes blink-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.wire-flow {
+  stroke-dasharray: 10 8;
+  animation: flow-forward 0.9s linear infinite;
+}
+
+.wire-flow-fast {
+  stroke-dasharray: 12 6;
+  animation: flow-forward 0.58s linear infinite;
+}
+
+.wire-flow-reverse {
+  stroke-dasharray: 10 8;
+  animation: flow-reverse 0.9s linear infinite;
+}
+
+.wire-flow-slow {
+  stroke-dasharray: 8 10;
+  animation: flow-forward 1.55s linear infinite;
+}
+
+.guide-highlight {
+  animation: pulse-halo 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.led-blink {
+  animation: blink-slow 1.1s ease-in-out infinite;
+}
+
+/* Native modal dialog scroll containment (modern-web-guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Interactive SVG button focus ring */
+.svg-control:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+.svg-control {
+  cursor: pointer;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .wire-flow,
+  .wire-flow-fast,
+  .wire-flow-reverse,
+  .wire-flow-slow,
+  .guide-highlight,
+  .led-blink {
+    animation: none !important;
+  }
+}
+
+/* Forced colors safety */
+@media (forced-colors: active) {
+  dialog:modal {
+    border: 2px solid CanvasText;
+  }
+}
